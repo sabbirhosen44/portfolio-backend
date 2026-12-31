@@ -98,11 +98,15 @@ router.post(
       let hero = await Hero.findOne();
       if (!hero) hero = new Hero();
 
-      // Delete previous resume
+      // Delete previous resume (ignore if already missing in Cloudinary)
       if (hero.resumePublicId) {
-        await cloudinary.uploader.destroy(hero.resumePublicId, {
-          resource_type: "raw",
-        });
+        try {
+          await cloudinary.uploader.destroy(hero.resumePublicId, {
+            resource_type: "raw",
+          });
+        } catch (destroyErr) {
+          console.warn("Previous resume delete warning:", destroyErr.message);
+        }
       }
 
       const originalName = req.file.originalname

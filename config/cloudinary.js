@@ -28,7 +28,8 @@ const fileStorage = {
   _handleFile(req, file, cb) {
     const safeName = file.originalname.replace(/\s+/g, "_");
     const ext = safeName.split(".").pop().toLowerCase();
-    const base = safeName.split(".").slice(0, -1).join(".");
+    const rawBase = safeName.split(".").slice(0, -1).join(".") || "resume";
+    const base = rawBase.replace(/[^a-zA-Z0-9_-]/g, "_");
 
     const publicId = `portfolio/resumes/${Date.now()}-${base}`;
 
